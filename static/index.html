@@ -3,41 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Учебные задачи</title>
+  <title>Журнал задач</title>
   <link rel="stylesheet" href="/static/style.css">
   <script defer src="/static/app.js"></script>
 </head>
 <body>
-  <header class="top"><div class="brand">Учебные задачи<span> / REST API</span></div><a href="/docs">Контракт API ↗</a></header>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/">Журнал задач</a>
+      <a class="docs" href="/docs">Документация API <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
   <main>
     <section class="summary" aria-label="Прогресс">
-      <div><h1>План работы</h1><p id="counts">Загружаем задачи…</p></div>
-      <div class="progress"><strong id="percent">—</strong><progress id="bar" max="100" value="0" aria-label="Процент выполнения"></progress></div>
+      <div>
+        <h1>Учебные задачи</h1>
+        <p id="counts" aria-live="polite">Загружаем задачи…</p>
+      </div>
+      <div class="progress">
+        <strong id="percent">—</strong>
+        <progress id="bar" max="100" value="0" aria-label="Процент выполнения"></progress>
+      </div>
     </section>
     <div class="workspace">
       <div class="left">
-        <section class="panel">
-          <div class="panel-title"><h2>Задачи</h2><button id="samples" class="quiet">Добавить примеры</button></div>
-          <form id="create"><label class="sr" for="title">Название задачи</label><input id="title" maxlength="120" required placeholder="Например, подготовить доклад"><button>Добавить</button></form>
+        <section class="panel tasks-panel" aria-label="Список задач">
+          <div class="panel-title">
+            <h2>Список</h2>
+            <button type="button" id="samples" class="quiet">Добавить примеры</button>
+          </div>
+          <form id="create">
+            <label class="sr" for="title">Название задачи</label>
+            <input id="title" maxlength="120" required placeholder="Название новой задачи">
+            <button>Добавить</button>
+          </form>
           <ul id="tasks" class="tasks"></ul>
           <div class="batch">
-            <label><input id="broken" type="checkbox"> Включить отсутствующий ID</label>
-            <button id="batch">Выполнить выбранные</button>
+            <label for="broken"><input id="broken" type="checkbox"> Включить отсутствующий ID</label>
+            <button type="button" id="batch">Выполнить выбранные</button>
           </div>
           <p id="batch-result" class="feedback" aria-live="polite"></p>
         </section>
-        <section class="panel">
+        <section class="panel editors" aria-label="Проверка версий">
           <div class="panel-title"><h2>Две копии одной задачи</h2></div>
-          <p>Открой задачу в двух редакторах. Сохрани изменение в A, затем попробуй сохранить из B.</p>
+          <p class="hint">Сохрани изменение в A, затем попробуй сохранить из B.</p>
           <div class="snapshots">
-            <div class="snapshot"><strong>Редактор A</strong><code id="tag-a">—</code><button id="save-a" disabled>Отметить выполненной</button></div>
-            <div class="snapshot"><strong>Редактор B</strong><code id="tag-b">—</code><button id="save-b" disabled>Вернуть в работу</button></div>
+            <div class="snapshot">
+              <strong>Редактор A</strong><code id="tag-a">—</code>
+              <button type="button" id="save-a" disabled>Отметить выполненной</button>
+            </div>
+            <div class="snapshot">
+              <strong>Редактор B</strong><code id="tag-b">—</code>
+              <button type="button" id="save-b" disabled>Вернуть в работу</button>
+            </div>
           </div>
           <p id="version-result" class="feedback" aria-live="polite">Нажми «В редакторы» рядом с задачей.</p>
         </section>
       </div>
       <section class="panel trace">
-        <div class="panel-title"><h2>HTTP-трассировка</h2><button id="clear" class="quiet">Очистить</button></div>
+        <div class="panel-title">
+          <h2>HTTP-трассировка</h2>
+          <button type="button" id="clear" class="quiet">Очистить</button>
+        </div>
         <div id="log" aria-live="polite"><p class="placeholder">Здесь появятся запросы и ответы.</p></div>
       </section>
     </div>
